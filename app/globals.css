@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   THEME: BONE & INK
+   Editorial / spec-sheet macrostructure for cheaperai.
+   All color tokens locked in CSS custom properties (OKLCH only).
+   ========================================================================= */
+
+:root {
+  /* Surfaces */
+  --paper:   oklch(0.972 0.005 92);   /* warm bone background */
+  --bone:    oklch(0.955 0.008 90);   /* secondary surface */
+  --surface: oklch(0.99 0.003 92);    /* near-white pop surface */
+
+  /* Ink */
+  --ink:     oklch(0.18 0.020 250);   /* primary text — cool near-black */
+  --ink-2:   oklch(0.36 0.018 250);
+  --ink-3:   oklch(0.52 0.014 250);
+  --ink-4:   oklch(0.68 0.010 250);
+
+  /* Rules / hairlines */
+  --rule:        oklch(0.85 0.012 90);
+  --rule-strong: oklch(0.75 0.014 90);
+
+  /* Accents — deliberately atypical for AI-tooling (no neon teal/purple) */
+  --accent:      oklch(0.58 0.18 32);    /* burnt sienna */
+  --accent-soft: oklch(0.85 0.08 60);    /* dust orange */
+  --cobalt:      oklch(0.42 0.16 255);   /* deep ink-blue for data */
+  --moss:        oklch(0.46 0.10 145);   /* moss green */
+
+  /* Type */
+  --measure: 64ch;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sora), ui-sans-serif, system-ui;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* -------------------------------------------------------------------------
+   Typography primitives
+   ------------------------------------------------------------------------- */
+.serif {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+}
+.serif-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+.kicker {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lede {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--ink-2);
+  font-variation-settings: "SOFT" 100, "opsz" 18;
+}
+
+.h-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-size: clamp(3rem, 8.4vw, 7.5rem);
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
+  font-weight: 380;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+.h-display em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-weight: 380;
+}
+
+.h-volume {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-variation-settings: "SOFT" 30, "opsz" 96;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  font-weight: 380;
+}
+
+.h-section {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-variation-settings: "SOFT" 30, "opsz" 24;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* -------------------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------------------- */
+.container-edit {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .container-edit { padding-inline: 48px; }
+}
+
+.rule { height: 1px; background: var(--rule); width: 100%; }
+.rule-strong { height: 1px; background: var(--rule-strong); width: 100%; }
+
+/* Numbered volume header: roman numeral + title sit on the same hairline */
+.volume-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.volume-num {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Data table (used in pricing + comparison) — editorial, hairline only */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tbl th,
+.tbl td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.tbl thead th {
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.tbl tbody tr:hover {
+  background: var(--bone);
+}
+.tbl .num {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.tbl .num-accent {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Hairline-only button (editorial) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-sora), ui-sans-serif;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  transition: background 240ms ease, color 240ms ease, transform 240ms ease;
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-sora), ui-sans-serif;
+  font-size: 13px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  transition: border-color 240ms ease, color 240ms ease;
+}
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Inline link */
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+.link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* Drop-cap helper for editorial first paragraph */
+.dropcap::first-letter {
+  font-family: var(--font-fraunces), ui-serif, Georgia;
+  font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 144;
+  font-size: 4.6em;
+  line-height: 0.82;
+  float: left;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--accent);
+}
+
+/* Marginalia (side note) */
+.marginalia {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+/* Tabular nums everywhere we list prices */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Code block */
+.code {
+  font-family: var(--font-mono), ui-monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  color: var(--ink);
+}
+.code .c-kw { color: var(--cobalt); }
+.code .c-str { color: var(--accent); }
+.code .c-com { color: var(--ink-4); font-style: italic; }
+.code .c-add { color: var(--moss); }
+.code .c-del { color: oklch(0.55 0.18 25); text-decoration: line-through; opacity: 0.7; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Scrollbar hide where needed */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
